@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mariam - SSC Prediction 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #e6f0ff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2, h3 {
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        p {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: #ff6584;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 5px;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: #ff335f;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        #runaway-btn {
+            position: relative;
+            transition: 0.1s ease;
+        }
+
+        .typing-box {
+            background: #f9f9f9;
+            border-left: 4px solid #ff6584;
+            padding: 15px;
+            text-align: left;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #444;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            min-height: 100px;
+        }
+
+        .spinner {
+            font-size: 24px;
+            margin-bottom: 15px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <!-- Step 1 -->
+        <div id="step-1" class="step active">
+            <h2>হেই Mariam! 👋</h2>
+            <p>তোমার SSC ফলাফল নিয়ে AI-এর মাধ্যমে একটি ছোট্ট prediction করার চেষ্টা করেছি। 🤖✨<br>তুমি কি জানতে চাও, আমার ধারণা কী হতে পারে? 😊</p>
+            <button class="btn" onclick="nextStep(2)">জি, আমি দেখতে ইচ্ছুক। 💝</button>
+            <button class="btn btn-secondary" id="runaway-btn" onmouseover="moveButton()">না, দেখার দরকার নেই। 🙈</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div id="step-2" class="step">
+            <h2>হেই Mariam! 🌼</h2>
+            <p>আমি জানি, এই বিষয়টা নিয়ে কথা বলতে তোমার হয়তো খুব একটা ভালো লাগে না। 🥺<br><br>তবুও একটু দুষ্টুমি আর অনেকটা শুভকামনা নিয়েই এই ছোট্ট পেজটা বানিয়েছি। 💛</p>
+            <button class="btn" onclick="nextStep(3)">আচ্ছা, পরের ধাপে নিয়ে চলুন। ➡️</button>
+        </div>
+
+        <!-- Step 3 -->
+        <div id="step-3" class="step">
+            <div class="spinner">🤖⏳</div>
+            <h3 id="loading-text">AI তোমার SSC ফলাফল বিশ্লেষণ করছে...</h3>
+            <div id="typing-container" style="display: none;">
+                <div class="typing-box" id="typed-output"></div>
+                <button class="btn" onclick="nextStep(4)">আরেকটা ছোট্ট কথা... 🌸</button>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step-4" class="step">
+            <h2>🎉 Congratulations! 🥳</h2>
+            <p>আমি আশা করছি, তোমার ফলাফল তোমার প্রত্যাশার চেয়েও ভালো হবে। 💝<br><br>নিজের ওপর বিশ্বাস রেখো। 🤍</p>
+            <button class="btn" onclick="nextStep(5)">শেষ ধাপ 💌</button>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="step-5" class="step">
+            <h2>🥺 শেষ কথা...</h2>
+            <p>যদি কোথাও কোনো ভুল হয়ে থাকে, ক্ষমার দৃষ্টিতে দেখবে।<br><br>😊 আর যদি সত্যিই ভালো ফল করো...<br><b>আমাকে কিন্তু মিষ্টি খাওয়াতে ভুলবে না! 🍬🤲</b><br><br>তোমার জন্য অনেক অনেক শুভকামনা। ❤️🌼</p>
+            <button class="btn" onclick="resetApp()">পুনরায় শুরু করো 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        function nextStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+            
+            // Show target step
+            document.getElementById('step-' + stepNumber).classList.add('active');
+
+            // If entering step 3, run the loading and typing simulation
+            if (stepNumber === 3) {
+                runLoadingSequence();
+            }
+        }
+
+        // Runaway button effect for Step 1
+        function moveButton() {
+            const btn = document.getElementById('runaway-btn');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 100 - 50;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Loading & Typing Effect for Step 3
+        function runLoadingSequence() {
+            const loadingText = document.getElementById('loading-text');
+            const typingContainer = document.getElementById('typing-container');
+            const typedOutput = document.getElementById('typed-output');
+            
+            loadingText.style.display = "block";
+            typingContainer.style.display = "none";
+            typedOutput.innerHTML = "";
+
+            setTimeout(() => {
+                loadingText.style.display = "none";
+                typingContainer.style.display = "block";
+                
+                const message = "💭 একটা ছোট্ট কথা...\n\nফলাফল ভালো হোক কিংবা আশানুরূপ না-ও হোক, একটি মাত্র পরীক্ষার ফল কখনোই একজন মানুষের পুরো ভবিষ্যৎ নির্ধারণ করতে পারে না। 🌱\n\nএটা জীবনের অনেকগুলো ধাপের মধ্যে মাত্র একটি ধাপ। এমন অনেক মানুষ আছেন, যারা অসাধারণ ফল করেও নিজের স্বপ্ন পূরণ করতে পারেননি। আবার অনেকেই সাধারণ ফলাফল নিয়েও নিজের পছন্দের জীবন গড়ে তুলেছেন। 🌸\n\nতাই ফলাফল যাই হোক, নিজের ওপর বিশ্বাসটা কখনো হারিয়ে ফেলো না। 🤍";
+                
+                let i = 0;
+                function typeWriter() {
+                    if (i < message.length) {
+                        typedOutput.innerHTML += message.charAt(i) === '\n' ? '<br>' : message.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 20);
+                    }
+                }
+                typeWriter();
+            }, 2500); // 2.5 seconds loading time
+        }
+
+        function resetApp() {
+            nextStep(1);
+        }
+    </script>
+</body>
+</html>
